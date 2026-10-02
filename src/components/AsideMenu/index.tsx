@@ -345,7 +345,28 @@ export const AsideMenuMobile = () => {
             </Fragment>
           ))}
         </nav>
-
+        {/* Imagen con enlace externo */}
+        <div className="border-t p-2">
+          <a
+            href="https://quantumsas.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Quamtusas"
+            className={cn(
+              "flex items-center justify-center rounded-lg overflow-hidden transition-all hover:opacity-80",
+              false ? "p-1" : "p-0"
+            )}
+          >
+            <img
+              src="/q.png"
+              alt="Quamtusas"
+              className={cn(
+                "object-contain rounded-lg transition-all",
+                false ? "w-full h-16" : "w-9 h-9"
+              )}
+            />
+          </a>
+        </div>
         <div className="border-t p-2">
           <Link
             to="/dashboard/parameters"
