@@ -6,10 +6,10 @@ import fs from 'fs';
 export default defineConfig({
   plugins: [react()],
   server: {
-    https: {
-      key: fs.readFileSync('./intranet_cytech_net_co.key', 'utf-8'),  // 📌 Asegúrate de que sean archivos separados
-      cert: fs.readFileSync('./intranet_cytech_net_co.pem', 'utf-8'),
-    },
+    // https: {
+    //   key: fs.readFileSync('./intranet_cytech_net_co.key', 'utf-8'),  // 📌 Asegúrate de que sean archivos separados
+    //   cert: fs.readFileSync('./intranet_cytech_net_co.pem', 'utf-8'),
+    // },
     host: 'localhost', // Asegura que el host sea accesible
     port: 5173,        // Puedes cambiar el puerto si lo deseas
   },
