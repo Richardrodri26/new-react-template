@@ -14,7 +14,7 @@ import { GridPendingVisit } from './table/PendingTable';
 import { useFindUtilidadRealQuery } from '@/domain/graphql';
 import PresupuestoTable from './table/presupuesto';
 import VentasTable from './table/marcasVenta';
-import { BarChart, BarChart2, Brain, Map, Percent, PersonStandingIcon, ShoppingCart, Users } from 'lucide-react';
+import { BarChart, BarChart2, Brain, Hexagon, Map, Percent, PersonStandingIcon, ShoppingCart, Users } from 'lucide-react';
 import VentasCharts from './statistic';
 import ResumenCards from './components/ResumenCards';
 import EstadisticasVentas from './statistic/zona-vendedor';
@@ -25,6 +25,7 @@ import TaskTableWorker from './table/taskTable';
 import { ViTrabajador } from './VITRABAJADOR';
 import { BotonDescargarExcel } from '@/components/Form/ButtonDescargarExcel';
 import TablaVentasProveedor from './table/TablaVentasProvedor';
+import QuantumsReportsPage from './quantum';
 
 const ReportsPage: React.FC = () => {
   const [visitData, setVisitData] = useState([]);
@@ -245,6 +246,7 @@ const ReportsPage: React.FC = () => {
   }
   const tabs = [
     { id: "progress", label: "Progresos Ventas", icon: BarChart },
+    { id: "quantums", label: "Quantums", icon: Hexagon },
     { id: "seller", label: "Seller", icon: Users },
     { id: "brands", label: "Ventas por Marcas", icon: ShoppingCart },
     { id: "statisc", label: "Estadistica", icon: BarChart2},
@@ -292,6 +294,7 @@ const ReportsPage: React.FC = () => {
         ))}
       </div>
       {activeTab === "progress" && <FacturasTable />}
+      {activeTab === "quantums" && <QuantumsReportsPage />}
       {activeTab === "seller" && <SellerTabas />}
       {activeTab === "brands" && <VentasXmarcasTabs/>}
       {activeTab === "statisc" && <AnaliticaTabs  ventasDiariasMes={ventasDiariasMes}/>}
