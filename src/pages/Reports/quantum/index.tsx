@@ -4,6 +4,7 @@ import { Calendar } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ResponseQuantum } from "./type";
 import { formatCurrency } from "../table/marcasVenta";
+import ContractsReportsPage from "./terceros";
 
 const QuantumsReportsPage = () => {
     const [loadingTable, setLoading] = useState(false); // Estado de carga
@@ -112,6 +113,7 @@ const QuantumsReportsPage = () => {
                     </tbody>
                 </table>
             </div>
+            <ContractsReportsPage />
         </div>
     );
 }
