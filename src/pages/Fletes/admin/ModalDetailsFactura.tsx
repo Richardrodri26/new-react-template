@@ -31,8 +31,6 @@ export const ModalDetalleFactura = ({
   onClose: () => void;
   factura: string | null;
 }) => {
-  if (!isOpen || !factura) return null;
-
   const [detalle, setDetalle] = useState<VentaDetalle[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -55,6 +53,8 @@ export const ModalDetalleFactura = ({
 
     fetchDetalle();
   }, [isOpen, factura]);
+
+  if (!isOpen || !factura) return null;
 
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[999]">
@@ -79,7 +79,7 @@ export const ModalDetalleFactura = ({
             <p className="text-center text-gray-500 py-3">No hay detalle disponible.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+              <table className="premium-table min-w-full border border-gray-200 rounded-lg overflow-hidden">
                 <thead className="bg-gray-100 text-gray-700 text-left">
                   <tr>
                     <th className="p-2 border">Ref</th>
@@ -95,7 +95,7 @@ export const ModalDetalleFactura = ({
                   {detalle.map((item, idx) => (
                     <tr
                       key={idx}
-                      className="hover:bg-gray-50 transition"
+                      className="transition"
                     >
                       <td className="p-2 border font-semibold text-blue-700 flex items-center gap-1">
                         <Hash size={14} />

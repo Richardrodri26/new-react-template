@@ -86,24 +86,24 @@ export const TrabajadoresListCards = () => {
         <p className="text-gray-500 italic">Cargando información...</p>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {trabajadores.map((t) => (
           <Card
             key={t.id}
-            className="shadow hover:shadow-lg transition cursor-pointer border border-gray-200 rounded-xl"
+            className="cursor-pointer rounded-2xl border border-gray-200 shadow-sm transition hover:shadow-lg"
             onClick={() => irAlDetalle(t.identificacion,t.id)}
           >
-            <CardContent className="p-5">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl font-bold">
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                <div className="h-12 w-12 shrink-0 rounded-full bg-indigo-600 text-white flex items-center justify-center text-lg font-bold sm:h-14 sm:w-14 sm:text-xl">
                   {t.nombre.charAt(0)}
                 </div>
 
-                <div>
-                  <h3 className="font-semibold text-gray-800 text-lg">
+                <div className="min-w-0">
+                  <h3 className="break-words font-semibold text-gray-800 leading-5 sm:text-lg">
                     {t.nombre}
                   </h3>
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-gray-500 text-sm break-all">
                     CC: {t.identificacion}
                   </p>
                 </div>

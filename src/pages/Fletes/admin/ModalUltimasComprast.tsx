@@ -24,8 +24,6 @@ export const ModalUltimasCompras = ({
   onClose: () => void;
   referencia: string | null;
 }) => {
-  if (!isOpen || !referencia) return null;
-
   const [compras, setCompras] = useState<CompraReferencia[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -53,6 +51,8 @@ export const ModalUltimasCompras = ({
     fetchData();
   }, [isOpen, referencia]);
 
+  if (!isOpen || !referencia) return null;
+
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[999]">
       {/* 🔥 MODAL EXTRA HORIZONTAL (95% DE LA PANTALLA) */}
@@ -76,7 +76,7 @@ export const ModalUltimasCompras = ({
             <p className="text-center text-gray-500 py-3">No hay registros.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full border border-gray-200 rounded-lg">
+              <table className="premium-table min-w-full border border-gray-200 rounded-lg">
                 <thead className="bg-gray-100 text-gray-700">
                   <tr>
                     <th className="p-2 border">Referencia</th>
@@ -92,7 +92,7 @@ export const ModalUltimasCompras = ({
 
                 <tbody>
                   {compras.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-gray-50">
+                    <tr key={idx} className="transition">
                       <td className="p-2 border text-blue-700 font-semibold flex items-center gap-1">
                         <Hash size={14} /> {item.MOV_REFER}
                       </td>

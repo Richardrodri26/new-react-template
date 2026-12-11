@@ -75,29 +75,29 @@ const TablaIVA: React.FC = () => {
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-lg">
+    <div className="w-full min-w-0 overflow-x-auto">
+      <table className="min-w-[900px] divide-y divide-gray-200 border border-gray-300 rounded-lg">
         <thead className="bg-gray-50">
           <tr className="bg-gray-100 text-left">
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 1</th>
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 2</th>
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 3</th>
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 4</th>
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 5</th>
-            <th className="x-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 6</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 1</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 2</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 3</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 4</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 5</th>
+            <th className="px-3 py-2 md:px-6 md:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">BI MESTRE 6</th>
           </tr>
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
           {datos?.map((item, index) => (
             <tr key={index} className="hover:bg-gray-50 text-left">
-              <td className="px-6 py-4 whitespace-nowrap">{item.Nombre}</td>
-              <td className="px-6 py-4 whitespace-nowrap">{formatCurrency(item.B1 || 0)}</td>
-              <td className="px-6 py-4 whitespace-nowrap">{formatCurrency(item.B2 || 0)}</td>
-              <td className="px-6 py-4 whitespace-nowrap">{formatCurrency(item.B3 || 0)}</td>
-              <td className="px-6 py-4 whitespace-nowrap">{formatCurrency(item.B4 || 0)}</td>
-              <td className="px-6 py-4 whitespace-nowrap">{formatCurrency(item.B5 || 0)}</td>
-              <td className="px-6 py-4 whitespace-nowrap">{formatCurrency(item.B6 || 0)}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{item.Nombre}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{formatCurrency(item.B1 || 0)}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{formatCurrency(item.B2 || 0)}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{formatCurrency(item.B3 || 0)}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{formatCurrency(item.B4 || 0)}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{formatCurrency(item.B5 || 0)}</td>
+              <td className="px-3 py-3 md:px-6 md:py-4 whitespace-nowrap">{formatCurrency(item.B6 || 0)}</td>
             </tr>
           ))}
         </tbody>

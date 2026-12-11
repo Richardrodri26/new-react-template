@@ -35,30 +35,30 @@ export const CotizacionData = () => {
       <CardHeader>
         <CardTitle>Resumen de Cotizaciones por Vendedor</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-3 sm:p-6">
         <div className="overflow-x-auto">
-          <table className="min-w-full text-sm text-left border">
+          <table className="min-w-[760px] text-sm text-left border">
             <thead className="bg-gray-100">
               <tr>
-                <th className="px-4 py-2 border">Vendedor</th>
-                <th className="px-4 py-2 border">Nombre</th>
-                <th className="px-4 py-2 border">Mes</th>
-                <th className="px-4 py-2 border">Días con Cotizaciones</th>
-                <th className="px-4 py-2 border">Total Cotizaciones</th>
-                <th className="px-4 py-2 border">Promedio Diario</th>
-                <th className="px-4 py-2 border">Valor Total</th>
+                <th className="px-3 py-2 border">Vendedor</th>
+                <th className="px-3 py-2 border">Nombre</th>
+                <th className="px-3 py-2 border">Mes</th>
+                <th className="px-3 py-2 border">Días con Cotizaciones</th>
+                <th className="px-3 py-2 border">Total Cotizaciones</th>
+                <th className="px-3 py-2 border">Promedio Diario</th>
+                <th className="px-3 py-2 border">Valor Total</th>
               </tr>
             </thead>
             <tbody>
               {cotizaciones.map((item, index) => (
                 <tr key={index} className="border-b cursor-pointer" onClick={() => onClikk(item.vendedor)}>
-                  <td className="px-4 py-2 border" onClick={() => onClikk(item.vendedor)}>{item.vendedor}</td>
-                  <td className="px-4 py-2 border">{item.nombre}</td>
-                  <td className="px-4 py-2 border">{item.mes}</td>
-                  <td className="px-4 py-2 border">{item.dias_con_cotizaciones}</td>
-                  <td className="px-4 py-2 border">{item.total_cotizaciones}</td>
-                  <td className="px-4 py-2 border">{item.promedio_diario}</td>
-                  <td className="px-4 py-2 border">${Number(item.valor_total).toLocaleString("es-CO")}</td>
+                  <td className="px-3 py-2 border" onClick={() => onClikk(item.vendedor)}>{item.vendedor}</td>
+                  <td className="px-3 py-2 border">{item.nombre}</td>
+                  <td className="px-3 py-2 border">{item.mes}</td>
+                  <td className="px-3 py-2 border">{item.dias_con_cotizaciones}</td>
+                  <td className="px-3 py-2 border">{item.total_cotizaciones}</td>
+                  <td className="px-3 py-2 border">{item.promedio_diario}</td>
+                  <td className="px-3 py-2 border">${Number(item.valor_total).toLocaleString("es-CO")}</td>
                 </tr>
               ))}
             </tbody>

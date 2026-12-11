@@ -34,14 +34,14 @@ const VentasTiendaTable: React.FC = () => {
       : data.filter((d) => d.numero_mes === mesSeleccionado);
 
   return (
-    <div>
+    <div className="w-full min-w-0">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <h2 className="text-xl md:text-2xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
           📊 Ventas por Tienda
         </h2>
 
         {/* Selector de mes */}
-        <div className="mb-6 flex items-center gap-3">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           <label htmlFor="mes" className="text-gray-700 font-medium">
             Selecciona el mes:
           </label>
@@ -53,7 +53,7 @@ const VentasTiendaTable: React.FC = () => {
                 e.target.value === "todos" ? "todos" : Number(e.target.value)
               )
             }
-            className="border border-gray-300 rounded-md px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full sm:w-auto border border-gray-300 rounded-md px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="todos">Todos</option>
             {mesesUnicos.map((mes) => {
@@ -69,7 +69,7 @@ const VentasTiendaTable: React.FC = () => {
 
         {/* Tabla */}
         <div className="overflow-x-auto">
-          <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden">
+          <table className="min-w-[900px] border border-gray-200 rounded-lg overflow-hidden">
             <thead className="bg-blue-600 text-white">
               <tr>
                 <th className="px-4 py-2 text-left">Mes</th>

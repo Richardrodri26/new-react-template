@@ -260,25 +260,25 @@ const TablaConceptos: React.FC = () => {
   };
 
   return (
-    <div className="p-8 bg-gray-50 min-h-screen">
-      <div className="mb-6 flex items-center space-x-4">
+    <div className="w-full min-w-0 p-3 bg-gray-50 min-h-screen sm:p-4 md:p-8">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
           type="text"
           value={nuevoConcepto}
           onChange={(e) => setNuevoConcepto(e.target.value)}
           placeholder="Nuevo concepto"
-          className="border border-gray-300 rounded-lg p-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border border-gray-300 rounded-lg p-2 sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <button
           onClick={agregarConcepto}
-          className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors"
+          className="w-full bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors sm:w-auto"
         >
           Agregar Concepto
         </button>
       </div>
 
       <div className="overflow-x-auto bg-white rounded-lg shadow-lg">
-        <table className="min-w-full">
+        <table className="min-w-[1100px]">
           <thead className="bg-gray-100">
             <tr>
               <th className="py-3 px-4 text-left font-semibold text-gray-700">Concepto</th>
@@ -355,10 +355,10 @@ const TablaConceptos: React.FC = () => {
                 ))}
                 <td className="px-2 border-b">
                   {concepto.editable && (
-                    <div className="flex flex-row space-y-2">
+                    <div className="flex flex-col gap-1.5 sm:flex-row">
                       <button
                         onClick={() => toggleSumaResta(concepto.id)}
-                        className={`px-3 py-1 rounded-lg text-sm font-semibold ${
+                        className={`px-3 py-1.5 rounded-lg text-sm font-semibold ${
                           concepto.esSuma ? 'bg-green-500 hover:bg-green-600' : 'bg-red-500 hover:bg-red-600'
                         } text-white transition-colors`}
                       >
@@ -366,13 +366,13 @@ const TablaConceptos: React.FC = () => {
                       </button>
                       <button
                         onClick={() => replicarValor(concepto.id, lastMes)}
-                        className="bg-purple-500 text-white px-3 py-1 rounded-lg text-sm font-semibold hover:bg-purple-600 transition-colors"
+                        className="bg-purple-500 text-white px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-purple-600 transition-colors"
                       >
                         Replicar
                       </button>
                       <button
                         onClick={() => eliminarConcepto(concepto.id)}
-                        className="bg-red-500 text-white px-3 py-1 rounded-lg text-sm font-semibold hover:bg-red-600 transition-colors"
+                        className="bg-red-500 text-white px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-red-600 transition-colors"
                       >
                         Eliminar
                       </button>

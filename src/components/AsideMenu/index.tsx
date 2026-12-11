@@ -280,7 +280,7 @@ export const AsideMenu = () => {
       onMouseLeave={() => setIsExpanded(false)}
       className={cn(
         "fixed inset-y-0 left-0 z-10",
-        "flex flex-col",
+        "hidden md:flex flex-col",
         "border-r bg-background",
         "transition-all duration-300",
         isExpanded ? "w-64" : "w-14"
@@ -501,7 +501,7 @@ export const AsideMenuMobile = () => {
         <Button
           size="icon"
           variant="outline"
-          className="sm:hidden"
+          className="md:hidden"
         >
           <PanelLeft className="h-5 w-5" />
 

@@ -54,10 +54,10 @@ export const AppGuardLayout = () => {
 
   return (
     <>
-      <main className="flex min-h-screen w-full flex-row bg-muted/40 ml-5">
+      <main className="flex min-h-screen w-full flex-row bg-muted/40 md:ml-5">
         <AsideMenu />
         <div className="flex min-h-screen w-full flex-col bg-muted/40">
-          <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
+          <div className="flex flex-col md:gap-4 md:py-4 md:pl-14">
             <ScrollToTop />
             <Outlet />
             <FloatingButton

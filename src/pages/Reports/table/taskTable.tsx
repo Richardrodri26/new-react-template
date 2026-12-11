@@ -73,19 +73,23 @@ const GridTask = () => {
     const visits = (data?.tasks || []) as Task[];
     return (
         <>
-            <div className="ml-auto flex items-center gap-2  my-4  ml-4">
-              <Button onClick={()=> openModal()} size="sm" className="h-8 gap-1">
+            <div className="my-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <Button onClick={()=> openModal()} size="sm" className="h-9 w-full gap-1 sm:w-auto">
                 <PlusCircle className="h-3.5 w-3.5" />
-                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                <span className="sm:whitespace-nowrap">
                   Crear tarea
                 </span>
               </Button>
             </div>
-            <div className="ml-2 m-b-2 flex-item">
-              <Trash2Icon
-              className="mb-1.5 block cursor-pointer"
+            <div className="my-4 flex w-full gap-2 overflow-x-auto pb-2">
+              <button
+                type="button"
+                aria-label="Restablecer filtros"
+                className="shrink-0 rounded-lg border bg-white p-2 hover:bg-muted"
                 onClick={() => onFilterStatus(null)}
-              />
+              >
+                <Trash2Icon className="h-4 w-4" />
+              </button>
               {Object.values(TaskStatus).map((status) => {
               const colorVariants: Record<string, string> = {
                 [TaskStatus.Cancelada]: "bg-red-500 text-white",
@@ -102,14 +106,14 @@ const GridTask = () => {
                     size="sm"
                     className={`${
                       colorVariants[status] 
-                    } px-4 py-2 rounded`}
+                    } shrink-0 px-3 py-2 rounded whitespace-nowrap`}
                     onClick={() => onFilterStatus(status)}
                   >
                     {status.replace(/_/g, " ")}
                   </Button>
                 );
               })}
-            </div><br />
+            </div>
             <ModalCreateTask 
                 isOpen={isOpen}
                 onClose={closeModal}

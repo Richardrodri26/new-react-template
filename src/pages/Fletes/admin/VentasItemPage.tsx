@@ -121,7 +121,7 @@ export const VentasItemPage: React.FC = () => {
       </div>
 
       <div className="bg-white shadow-md rounded-lg overflow-hidden border">
-        <table className="w-full border-collapse">
+        <table className="premium-table w-full border-collapse">
           <thead className="bg-blue-600 text-white text-xs">
             <tr>
               <th
@@ -176,7 +176,7 @@ export const VentasItemPage: React.FC = () => {
               </tr>
             ) : (
               dataPaginada.map((item, index) => (
-                <tr key={index} className="border-b hover:bg-blue-50">
+                <tr key={index} className="transition">
                   <td className="p-2">{item.referencia}</td>
                   <td className="p-2">{item.nombre}</td>
                   <td className="p-2 text-right font-semibold">

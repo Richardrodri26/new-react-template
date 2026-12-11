@@ -33,7 +33,7 @@ export const BotonDescargarExcel = () => {
   return (
     <button
       onClick={descargarExcel}
-      className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow-md transition"
+      className="flex w-full items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow-md transition sm:w-auto"
     >
       <Download size={20} />
       Descargar relación de existencias

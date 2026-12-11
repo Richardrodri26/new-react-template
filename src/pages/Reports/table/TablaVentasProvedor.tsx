@@ -1,5 +1,6 @@
 import axios from 'axios';
 import React, { useEffect, useMemo, useState } from 'react';
+import { formatCurrency } from './marcasVenta';
 
 interface ProveedorVenta {
   venta: number;
@@ -64,7 +65,7 @@ const TablaVentasProveedor: React.FC = () => {
   }, [datosFiltrados, ordenColumna, ordenDireccion]);
 
   // Paginación
-  const totalPaginas = Math.ceil(datosOrdenados.length / filasPorPagina);
+  const totalPaginas = Math.max(1, Math.ceil(datosOrdenados.length / filasPorPagina));
   const inicio = (paginaActual - 1) * filasPorPagina;
   const datosPagina = datosOrdenados.slice(inicio, inicio + filasPorPagina);
 
@@ -80,7 +81,7 @@ const TablaVentasProveedor: React.FC = () => {
   if (cargando) return <div>Cargando...</div>;
 
   return (
-    <div className="overflow-x-auto p-4">
+    <div className="w-full min-w-0 p-3 sm:p-4">
 
       {/* BUSCADOR */}
       <div className="mb-4">
@@ -89,68 +90,98 @@ const TablaVentasProveedor: React.FC = () => {
           placeholder="Buscar por nombre o identificación..."
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
-          className="border p-2 rounded w-full"
+          className="w-full rounded-lg border p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
-      {/* TABLA */}
-      <table className="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-lg">
-        <thead className="bg-gray-50">
-          <tr className="bg-gray-100">
+      {/* TARJETAS MÓVIL */}
+      <div className="grid gap-3 md:hidden">
+        {datosPagina.map((item, index) => (
+          <article
+            key={item.Identificacion || index}
+            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+          >
+            <h3 className="font-semibold leading-5 text-slate-950">
+              {item.nombre || 'Sin nombre'}
+            </h3>
+            <p className="mt-1 break-words text-xs text-slate-500">
+              Identificación: {item.Identificacion || '-'}
+            </p>
+            <div className="mt-3 flex items-center justify-between border-t pt-3 text-sm">
+              <span className="text-slate-500">Venta</span>
+              <strong className="font-semibold text-slate-900">
+                {formatCurrency(Number(item.venta || 0))}
+              </strong>
+            </div>
+          </article>
+        ))}
+        {datosPagina.length === 0 && (
+          <p className="rounded-xl border p-5 text-center text-sm text-slate-500">
+            No hay registros.
+          </p>
+        )}
+      </div>
 
-            <th
-              className="cursor-pointer px-4 py-2"
-              onClick={() => cambiarOrden("nombre")}
-            >
-              Nombre {ordenColumna === "nombre" ? (ordenDireccion === "asc" ? "▲" : "▼") : ""}
-            </th>
+      {/* TABLA ESCRITORIO */}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="min-w-[680px] divide-y divide-gray-200 border border-gray-300 rounded-lg">
+          <thead className="bg-gray-50">
+            <tr className="bg-gray-100">
 
-            <th
-              className="cursor-pointer px-4 py-2"
-              onClick={() => cambiarOrden("Identificacion")}
-            >
-              Identificación {ordenColumna === "Identificacion" ? (ordenDireccion === "asc" ? "▲" : "▼") : ""}
-            </th>
+              <th
+                className="cursor-pointer px-4 py-2"
+                onClick={() => cambiarOrden("nombre")}
+              >
+                Nombre {ordenColumna === "nombre" ? (ordenDireccion === "asc" ? "▲" : "▼") : ""}
+              </th>
 
-            <th
-              className="cursor-pointer px-4 py-2"
-              onClick={() => cambiarOrden("venta")}
-            >
-              Venta {ordenColumna === "venta" ? (ordenDireccion === "asc" ? "▲" : "▼") : ""}
-            </th>
+              <th
+                className="cursor-pointer px-4 py-2"
+                onClick={() => cambiarOrden("Identificacion")}
+              >
+                Identificación {ordenColumna === "Identificacion" ? (ordenDireccion === "asc" ? "▲" : "▼") : ""}
+              </th>
 
-          </tr>
-        </thead>
+              <th
+                className="cursor-pointer px-4 py-2"
+                onClick={() => cambiarOrden("venta")}
+              >
+                Venta {ordenColumna === "venta" ? (ordenDireccion === "asc" ? "▲" : "▼") : ""}
+              </th>
 
-        <tbody className="bg-white divide-y divide-gray-200">
-          {datosPagina.map((item, index) => (
-            <tr key={index} className="hover:bg-gray-50">
-              <td className="px-4 py-2">{item.nombre}</td>
-              <td className="px-4 py-2">{item.Identificacion}</td>
-              <td className="px-4 py-2">${item.venta.toLocaleString()}</td>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody className="bg-white divide-y divide-gray-200">
+            {datosPagina.map((item, index) => (
+              <tr key={index} className="hover:bg-gray-50">
+                <td className="px-4 py-2">{item.nombre}</td>
+                <td className="px-4 py-2">{item.Identificacion}</td>
+                <td className="px-4 py-2">{formatCurrency(Number(item.venta || 0))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {/* PAGINACIÓN */}
-      <div className="flex justify-between mt-4">
+      <div className="flex flex-col gap-3 mt-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           disabled={paginaActual === 1}
           onClick={() => setPaginaActual(paginaActual - 1)}
-          className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+          className="w-full rounded-lg bg-gray-200 px-4 py-2 disabled:opacity-50 sm:w-auto"
         >
           Anterior
         </button>
 
-        <span className="px-2 py-2">
+        <span className="px-2 py-1 text-center text-sm">
           Página {paginaActual} de {totalPaginas}
         </span>
 
         <button
           disabled={paginaActual === totalPaginas}
           onClick={() => setPaginaActual(paginaActual + 1)}
-          className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+          className="w-full rounded-lg bg-gray-200 px-4 py-2 disabled:opacity-50 sm:w-auto"
         >
           Siguiente
         </button>

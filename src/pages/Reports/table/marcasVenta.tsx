@@ -109,7 +109,7 @@ const VentasTable: React.FC = () => {
           >
             {hiddenBrands.length === 0 ? "Deseleccionar Todos" : "Seleccionar Todos"}
           </button>
-          <div className="grid grid-cols-12 md:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {Object.keys(data).map((marca) => (
               <label key={marca} className="flex items-center gap-2">
                 <input
@@ -131,8 +131,8 @@ const VentasTable: React.FC = () => {
 
 
       {/* ✅ Tabla de Ventas */}
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-lg">
+      <div className="w-full min-w-0 overflow-x-auto">
+        <table className="min-w-[900px] divide-y divide-gray-200 border border-gray-300 rounded-lg">
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Marca</th>

@@ -87,52 +87,56 @@ const ResumenCards:  React.FC<ResumenCardsProps> = ({ventasHoy = 0}) => {
     navigate(`/dashboard/fletes?fechaInicio=${fechaInicio}&fechaFin=${fechaFin}`);
   }
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6">
+    <div className="grid w-full grid-cols-1 gap-3 p-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4 md:p-6">
       {/* Card 1: Precio del Dólar */}
-      <div className="bg-white p-4 rounded-xl shadow flex items-center">
-        <DollarSign className="text-blue-500 w-10 h-10 mr-4" />
-        <div>
-          <h3 className="text-gray-600 text-sm">Precio del Dólar</h3>
-          <p className="text-xl font-bold">{precioDolar ? `$${precioDolar}` : "Cargando..."}</p>
+      <div className="flex items-center rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:shadow-md">
+        <DollarSign className="mr-3 h-9 w-9 shrink-0 rounded-xl bg-blue-50 p-2 text-blue-500 md:mr-4 md:h-10 md:w-10" />
+        <div className="min-w-0">
+          <h3 className="text-xs font-medium text-gray-600 md:text-sm">Precio del Dólar</h3>
+          <p className="mt-1 break-words text-lg font-bold md:text-xl">{precioDolar ? `$${precioDolar}` : "Cargando..."}</p>
         </div>
       </div>
 
       {/* Card 2: Fecha Actual */}
-      <div className="bg-white p-4 rounded-xl shadow flex items-center">
-        <Calendar className="text-green-500 w-10 h-10 mr-4" />
-        <div>
-          <h3 className="text-gray-600 text-sm">Fecha de Hoy</h3>
-          <p className="text-xl font-bold">{dayjs().locale("es").format("dddd, D [de] MMMM YYYY")}</p>
+      <div className="flex items-center rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:shadow-md">
+        <Calendar className="mr-3 h-9 w-9 shrink-0 rounded-xl bg-green-50 p-2 text-green-500 md:mr-4 md:h-10 md:w-10" />
+        <div className="min-w-0">
+          <h3 className="text-xs font-medium text-gray-600 md:text-sm">Fecha de Hoy</h3>
+          <p className="mt-1 break-words text-base font-bold md:text-xl">{dayjs().locale("es").format("dddd, D [de] MMMM YYYY")}</p>
         </div>
       </div>
-      <div className="bg-white p-4 rounded-xl shadow flex items-center cursor-pointer" onClick={onClickNav}>
-        <ShoppingCart className="text-yellow-500 w-10 h-10 mr-4" />
-        <div>
-          <h3 className="text-gray-600 text-sm">Ventas de hoy</h3>
-          <p className="text-xl font-bold">{formatCurrency(+ventasHoy)}</p>
+      <button
+        type="button"
+        className="flex w-full items-center rounded-2xl border border-slate-100 bg-white p-4 text-left shadow-sm transition hover:shadow-md cursor-pointer"
+        onClick={onClickNav}
+      >
+        <ShoppingCart className="mr-3 h-9 w-9 shrink-0 rounded-xl bg-yellow-50 p-2 text-yellow-500 md:mr-4 md:h-10 md:w-10" />
+        <div className="min-w-0">
+          <h3 className="text-xs font-medium text-gray-600 md:text-sm">Ventas de hoy</h3>
+          <p className="mt-1 break-words text-lg font-bold md:text-xl">{formatCurrency(+ventasHoy)}</p>
         </div>
-      </div>
+      </button>
       {/* Card 3: Total Ventas del Mes */}
-      <div className="bg-white p-4 rounded-xl shadow flex items-center">
-        <ShoppingCart className="text-yellow-500 w-10 h-10 mr-4" />
-        <div>
-          <h3 className="text-gray-600 text-sm">Ventas del Mes</h3>
-          <p className="text-xl font-bold">{totalVentas ? `${formatCurrency(+totalVentas)}` : "Cargando..."}</p>
+      <div className="flex items-center rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:shadow-md">
+        <ShoppingCart className="mr-3 h-9 w-9 shrink-0 rounded-xl bg-yellow-50 p-2 text-yellow-500 md:mr-4 md:h-10 md:w-10" />
+        <div className="min-w-0">
+          <h3 className="text-xs font-medium text-gray-600 md:text-sm">Ventas del Mes</h3>
+          <p className="mt-1 break-words text-lg font-bold md:text-xl">{totalVentas ? `${formatCurrency(+totalVentas)}` : "Cargando..."}</p>
         </div>
       </div>
-      <div className="bg-white p-4 rounded-xl shadow flex items-center">
-        <Car className="text-yellow-500 w-10 h-10 mr-4" />
-        <div>
-          <h3 className="text-gray-600 text-sm">Total Envio</h3>
-          <p className="text-xl font-bold">{totalFlete ? `${formatCurrency(Number(totalFlete ?? 0))}` : "Cargando..."}</p>
+      <div className="flex items-center rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:shadow-md">
+        <Car className="mr-3 h-9 w-9 shrink-0 rounded-xl bg-yellow-50 p-2 text-yellow-500 md:mr-4 md:h-10 md:w-10" />
+        <div className="min-w-0">
+          <h3 className="text-xs font-medium text-gray-600 md:text-sm">Total Envio</h3>
+          <p className="mt-1 break-words text-lg font-bold md:text-xl">{totalFlete ? `${formatCurrency(Number(totalFlete ?? 0))}` : "Cargando..."}</p>
         </div>
       </div>
       {/* Card 4: Porcentaje de Utilidad */}
-      <div className="bg-white p-4 rounded-xl shadow flex items-center">
-        <Percent className="text-red-500 w-10 h-10 mr-4" />
-        <div>
-          <h3 className="text-gray-600 text-sm">Utilidad del Mes</h3>
-          <p className="text-xl font-bold">{`${utilidad}%`}</p>
+      <div className="flex items-center rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:shadow-md">
+        <Percent className="mr-3 h-9 w-9 shrink-0 rounded-xl bg-red-50 p-2 text-red-500 md:mr-4 md:h-10 md:w-10" />
+        <div className="min-w-0">
+          <h3 className="text-xs font-medium text-gray-600 md:text-sm">Utilidad del Mes</h3>
+          <p className="mt-1 break-words text-lg font-bold md:text-xl">{`${utilidad}%`}</p>
         </div>
       </div>
     </div>

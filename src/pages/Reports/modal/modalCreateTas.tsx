@@ -121,7 +121,8 @@ const ModalCreateTask: React.FC<DateRangeModalProps> = ({ isOpen, onClose }) => 
       onRequestClose={onClose}
       contentLabel="Selecciona un rango de fechas"
       ariaHideApp={false} // Necesario para evitar problemas de accesibilidad
-      overlayClassName="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-50 z-50"
+      className="mx-auto my-4 max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl bg-white p-4 shadow-xl outline-none sm:p-6"
+      overlayClassName="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4"
     >
       <h2 className="text-center text-lg font-bold mb-4">Asignar tareas</h2>
       <BasicFormProviderZod submit={onSubmit} schema={createUserSchema}>
@@ -131,7 +132,7 @@ const ModalCreateTask: React.FC<DateRangeModalProps> = ({ isOpen, onClose }) => 
             <SelectForm name='taskPriority' label={"Prioridad de la tarea"} options={typePriority} placeholder='Selecciona una prioridad de la tarea' />
             <InputDateTimeForm  name='taskDateExpiration' label={'Fecha de vencimiento'}/>
             <select
-              className="border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2"
               value={selectedUser || ''}
               onChange={(e) => setSelectedUser(e.target.value)}
             >
@@ -148,12 +149,12 @@ const ModalCreateTask: React.FC<DateRangeModalProps> = ({ isOpen, onClose }) => 
             <InputForm name='taskDescription' label={"Descripción de la tarea"} />
         </RowForm>
 
-        <ButtonForm>
+        <ButtonForm className="w-full sm:w-auto">
             Crear
         </ButtonForm>
         </BasicFormProviderZod>
       <div className="text-center">
-        <button onClick={onClose} className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md">
+        <button onClick={onClose} className="w-full rounded-md bg-red-500 px-4 py-2 text-white hover:bg-red-600 sm:w-auto">
           Cerrar
         </button>
       </div>

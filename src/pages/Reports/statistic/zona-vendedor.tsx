@@ -142,33 +142,33 @@ export default function EstadisticasVentas() {
     setZonasSeleccionadas([]);
   };
   return (
-    <div className="p-6">
+    <div className="w-full min-w-0 p-3 sm:p-4 md:p-6">
       {/* Filtros de Fecha y Zona */}
-      <div className="flex gap-4 mb-6">
-        <div>
+      <div className="flex flex-col gap-3 mb-5 sm:flex-row sm:gap-4">
+        <div className="w-full sm:w-auto">
           <label className="block text-sm font-medium mb-1">Fecha Inicio</label>
-          <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+          <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="w-full" />
         </div>
-        <div>
+        <div className="w-full sm:w-auto">
           <label className="block text-sm font-medium mb-1">Fecha Fin</label>
-          <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+          <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="w-full" />
         </div>
       </div>
-      <div className="flex gap-4 mb-6">
+      <div className="flex flex-col gap-4 mb-5">
         {/* <label className="block text-sm font-medium mb-1">Zonas</label> */}
-        <div className="flex gap-2 mt-2">
-            <Button onClick={seleccionarTodasLasZonas}>Seleccionar Todas</Button>
-            <Button onClick={deseleccionarTodasLasZonas}>Deseleccionar Todas</Button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+            <Button onClick={seleccionarTodasLasZonas} className="w-full sm:w-auto">Seleccionar Todas</Button>
+            <Button onClick={deseleccionarTodasLasZonas} className="w-full sm:w-auto">Deseleccionar Todas</Button>
         </div>
         <div className="flex flex-wrap gap-2">
           {zonasDisponibles.map((zona) => (
-            <div key={zona} className="flex items-center gap-2">
+            <div key={zona} className="flex items-center gap-2 rounded-lg border bg-white px-2.5 py-2">
               <Checkbox
                 id={zona}
                 checked={zonasSeleccionadas.includes(zona)}
                 onCheckedChange={() => handleZonaChange(zona)}
               />
-              <label htmlFor={zona}>{zona}</label>
+              <label htmlFor={zona} className="text-sm">{zona}</label>
             </div>
           ))}
         </div>
@@ -179,8 +179,10 @@ export default function EstadisticasVentas() {
         <CardHeader>
           <CardTitle>Comparación de Ventas por Zona</CardTitle>
         </CardHeader>
-        <CardContent>
-          <Bar data={dataLine} />
+        <CardContent className="p-3 sm:p-6">
+          <div className="h-64 w-full min-w-0 md:h-80">
+            <Bar data={dataLine} options={{ responsive: true, maintainAspectRatio: false }} />
+          </div>
         </CardContent>
       </Card>
 
@@ -189,8 +191,10 @@ export default function EstadisticasVentas() {
         <CardHeader>
           <CardTitle>Comparación de Ventas por Trabajador y Zona</CardTitle>
         </CardHeader>
-        <CardContent>
-          <Bar data={dataBar} />
+        <CardContent className="p-3 sm:p-6">
+          <div className="h-72 w-full min-w-0 md:h-96">
+            <Bar data={dataBar} options={{ responsive: true, maintainAspectRatio: false }} />
+          </div>
         </CardContent>
       </Card>
     </div>

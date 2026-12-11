@@ -81,7 +81,7 @@ const ContractsReportsPage = () => {
     );
 
     return (
-        <div className="p-4 bg-white shadow-md rounded-lg">
+        <div className="w-full min-w-0 p-3 bg-white shadow-md rounded-lg sm:p-4">
             <div className="flex flex-col md:flex-row md:items-center
                 md:justify-between gap-4 mb-6">
                 <div>
@@ -186,7 +186,7 @@ const ContractsReportsPage = () => {
 
             {/* Tabla */}
             <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200
+                <table className="min-w-[1100px] divide-y divide-gray-200
                     border border-gray-300">
                     <thead className="bg-gray-50">
                         <tr>

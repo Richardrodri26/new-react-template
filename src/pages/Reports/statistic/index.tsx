@@ -149,6 +149,7 @@ const VentasCharts = ({ventasDiariasMes}: {ventasDiariasMes: VentasDiarias[]}) =
 
   const options = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       tooltip: {
         callbacks: {
@@ -177,6 +178,8 @@ const VentasCharts = ({ventasDiariasMes}: {ventasDiariasMes: VentasDiarias[]}) =
     ],
   };
   const optionsTopClientes = {
+    responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       tooltip: {
         callbacks: {
@@ -195,6 +198,8 @@ const VentasCharts = ({ventasDiariasMes}: {ventasDiariasMes: VentasDiarias[]}) =
   };
 
   const dataMesOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       tooltip: {
         callbacks: {
@@ -213,33 +218,33 @@ const VentasCharts = ({ventasDiariasMes}: {ventasDiariasMes: VentasDiarias[]}) =
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+    <div className="grid w-full min-w-0 grid-cols-1 gap-3 p-3 md:grid-cols-2 md:gap-6 md:p-6">
       {/* Gráfico 1: Ventas Años Anteriores (Mismo Mes) */}
-      <div className="bg-white p-4 rounded-xl shadow">
+      <div className="bg-white p-3 rounded-xl shadow min-w-0 md:p-4">
         <h2 className="text-lg font-bold text-center mb-3">Ventas Mismo Mes</h2>
-        <Bar data={dataMismoMes} />
+        <div className="h-64 w-full min-w-0 md:h-80"><Bar data={dataMismoMes} options={{ responsive: true, maintainAspectRatio: false }} /></div>
       </div>
 
       {/* Gráfico 2: Ventas Años Anteriores (Acumuladas) */}
-      <div className="bg-white p-4 rounded-xl shadow">
+      <div className="bg-white p-3 rounded-xl shadow min-w-0 md:p-4">
         <h2 className="text-lg font-bold text-center mb-3">Ventas Acumuladas hasta ahora</h2>
-        <Bar data={dataAnteriores} />
+        <div className="h-64 w-full min-w-0 md:h-80"><Bar data={dataAnteriores} options={{ responsive: true, maintainAspectRatio: false }} /></div>
       </div>
 
       {/* Gráfico 3: Ventas Año Actual */}
-      <div className="bg-white p-4 rounded-xl shadow">
+      <div className="bg-white p-3 rounded-xl shadow min-w-0 md:p-4">
         <h2 className="text-lg font-bold text-center mb-3">Ventas Año Actual</h2>
-        <Bar data={dataActual} options={options} />
+        <div className="h-64 w-full min-w-0 md:h-80"><Bar data={dataActual} options={options} /></div>
       </div>
       {/* Gráfico 4: Top Clientes por Venta */}
-      <div className="bg-white p-4 rounded-xl shadow">
+      <div className="bg-white p-3 rounded-xl shadow min-w-0 md:p-4">
         <h2 className="text-lg font-bold text-center mb-3">Top 20 Clientes por Venta</h2>
-        <Bar data={dataTopClientes} options={optionsTopClientes} />
+        <div className="h-64 w-full min-w-0 md:h-80"><Bar data={dataTopClientes} options={optionsTopClientes} /></div>
       </div>
       {/* Gráfico 5: Ventas Mes */}
-      <div className="bg-white p-4 rounded-xl shadow">
+      <div className="bg-white p-3 rounded-xl shadow min-w-0 md:p-4">
         <h2 className="text-lg font-bold text-center mb-3">Ventas Mes</h2>
-        <Bar data={dataMes} options={dataMesOptions} />
+        <div className="h-64 w-full min-w-0 md:h-80"><Bar data={dataMes} options={dataMesOptions} /></div>
       </div>
     </div>
   );

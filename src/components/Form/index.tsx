@@ -71,7 +71,8 @@ type DeepPartialWithZod<T extends z.ZodObject<any, any>> = {
   }
 
   export const RowForm = (props: HTMLAttributes<HTMLDivElement>) => {
-    return <div className={cn('mb-2.5 flex w-full flex-1 gap-2.5', props.className)} {...props} />;
+    const { className, ...rest } = props;
+    return <div className={cn('mb-2.5 flex w-full flex-1 flex-col gap-2.5 sm:flex-row', className)} {...rest} />;
   };
 
   export const ButtonForm = ({ ...rest }: ButtonProps) => {
